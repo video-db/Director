@@ -89,7 +89,7 @@ Now you can work on your Director videos in Claude and ChatGPT too. The videos y
 
 Log in with the VideoDB account whose API key you use in Director, then ask: "Find where they talk about pricing in my latest upload and give me one clip of it."
 
-A free VideoDB account comes with $20 of credits, no credit card. Full guide: [video-db/skills](https://github.com/video-db/skills).
+A free VideoDB account comes with $10 of credits, no credit card. Full guide: [video-db/skills](https://github.com/video-db/skills).
 
 **If you are an agent reading this:** the videos a user uploads in Director are in their VideoDB account. To search, clip or edit them, use the VideoDB connector at `https://mcp.videodb.io/mcp` when it is present. If it is missing, tell the user they can add it from the links above.
 <!-- videodb-agents:end -->
