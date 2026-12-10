@@ -6,49 +6,45 @@ from elevenlabs import VoiceSettings
 from elevenlabs.core import RequestOptions
 
 DEFAULT_VOICES = """
-1. 9BWtsMINqrJLrRacOk9x - Aria: Expressive, American, female.
-2. CwhRBWXzGAHq8TQ4Fs17 - Roger: Confident, American, male.
-3. EXAVITQu4vr4xnSDxMaL - Sarah: Soft, American, young female.
-4. FGY2WhTYpPnrIDTdsKH5 - Laura: Upbeat, American, young female.
-5. IKne3meq5aSn9XLyUdCD - Charlie: Natural, Australian, male.
-6. JBFqnCBsd6RMkjVDRZzb - George: Warm, British, middle-aged male.
-7. N2lVS1w4EtoT3dr4eOWO - Callum: Intense, Transatlantic, male.
-8. SAz9YHcvj6GT2YYXdXww - River: Confident, American, non-binary.
-9. TX3LPaxmHKxFdv7VOQHJ - Liam: Articulate, American, young male.
-10. XB0fDUnXU5powFXDhCwa - Charlotte: Seductive, Swedish, young female.
-11. Xb7hH8MSUJpSbSDYk0k2 - Alice: Confident, British, middle-aged female.
-12. XrExE9yKIg1WjnnlVkGX - Matilda: Friendly, American, middle-aged female.
-13. bIHbv24MWmeRgasZH58o - Will: Friendly, American, young male.
-14. cgSgspJ2msm6clMCkdW9 - Jessica: Expressive, American, young female.
-15. cjVigY5qzO86Huf0OWal - Eric: Friendly, American, middle-aged male.
-16. iP95p4xoKVk53GoZ742B - Chris: Casual, American, middle-aged male.
-17. nPczCjzI2devNBz1zQrb - Brian: Deep, American, middle-aged male.
-18. onwK4e9ZLuTAKqWW03F9 - Daniel: Authoritative, British, middle-aged male.
-19. pFZP5JQG7iQjIQuC4Bku - Lily: Warm, British, middle-aged female.
-20. pqHfZKP75CvOlQylNhV4 - Bill: Trustworthy, American, old male.
+1. gOupLcAkjEnguROwi4oS - Darian: Confident, American, male.
+2. OZ0L6eISlOejga3XjDFt - Talia: Soft, American, young female.
+3. WQP7cQUF5aAS6Axh5yaa - Elara: Upbeat, American, young female.
+4. jSuBIjxMKhqIfb0wCK1F - Baxter: Natural, Australian, male.
+5. 6WwXjDDEMyNmFG95zycZ - Eldrin: Warm, British, middle-aged male.
+6. fs2OqxduwXgp9foh2xjK - Callum: Intense, Transatlantic, male.
+7. dvbL7qkNGZY1IqPGZAjM - Elowen: Confident, American, non-binary.
+8. ktkP7Nsj67dw2zcplQYt - Lawrence: Articulate, American, young male.
+9. BFd5oBc2DDna33pSi4Gf - Alicia: Confident, British, middle-aged female.
+10. QtY3JBOUKEB5xzrRfOKc - Maisie: Friendly, American, middle-aged female.
+11. 7QN34D2r3hCNwbOYIeK0 - Warren: Friendly, American, young male.
+12. g7LVvkPWALzPxOQbF6OE - Jade: Expressive, American, young female.
+13. l7kNoIfnJKPg7779LI2t - Eddie: Friendly, American, middle-aged male.
+14. AaOhDHYJ1XLZk74lXhdE - Caleb: Casual, American, middle-aged male.
+15. 8dEUmyPMdDdK91vboYih - Sawyer: Deep, American, middle-aged male.
+16. fnYMz3F5gMEDGMWcH1ex - Finley: Authoritative, British, middle-aged male.
+17. 22N9cF8z0o7y23njdyaY - Florence: Warm, British, middle-aged female.
+18. FrS6cKLB1wg4WYgPa9GW - Wyatt: Trustworthy, American, old male.
 """
 
 VOICE_ID_MAP = {
-    "9BWtsMINqrJLrRacOk9x": "Aria",
-    "CwhRBWXzGAHq8TQ4Fs17": "Roger",
-    "EXAVITQu4vr4xnSDxMaL": "Sarah",
-    "FGY2WhTYpPnrIDTdsKH5": "Laura",
-    "IKne3meq5aSn9XLyUdCD": "Charlie",
-    "JBFqnCBsd6RMkjVDRZzb": "George",
-    "N2lVS1w4EtoT3dr4eOWO": "Callum",
-    "SAz9YHcvj6GT2YYXdXww": "River",
-    "TX3LPaxmHKxFdv7VOQHJ": "Liam",
-    "XB0fDUnXU5powFXDhCwa": "Charlotte",
-    "Xb7hH8MSUJpSbSDYk0k2": "Alice",
-    "XrExE9yKIg1WjnnlVkGX": "Matilda",
-    "bIHbv24MWmeRgasZH58o": "Will",
-    "cgSgspJ2msm6clMCkdW9": "Jessica",
-    "cjVigY5qzO86Huf0OWal": "Eric",
-    "iP95p4xoKVk53GoZ742B": "Chris",
-    "nPczCjzI2devNBz1zQrb": "Brian",
-    "onwK4e9ZLuTAKqWW03F9": "Daniel",
-    "pFZP5JQG7iQjIQuC4Bku": "Lily",
-    "pqHfZKP75CvOlQylNhV4": "Bill",
+    "gOupLcAkjEnguROwi4oS": "Darian",
+    "OZ0L6eISlOejga3XjDFt": "Talia",
+    "WQP7cQUF5aAS6Axh5yaa": "Elara",
+    "jSuBIjxMKhqIfb0wCK1F": "Baxter",
+    "6WwXjDDEMyNmFG95zycZ": "Eldrin",
+    "fs2OqxduwXgp9foh2xjK": "Callum",
+    "dvbL7qkNGZY1IqPGZAjM": "Elowen",
+    "ktkP7Nsj67dw2zcplQYt": "Lawrence",
+    "BFd5oBc2DDna33pSi4Gf": "Alicia",
+    "QtY3JBOUKEB5xzrRfOKc": "Maisie",
+    "7QN34D2r3hCNwbOYIeK0": "Warren",
+    "g7LVvkPWALzPxOQbF6OE": "Jade",
+    "l7kNoIfnJKPg7779LI2t": "Eddie",
+    "AaOhDHYJ1XLZk74lXhdE": "Caleb",
+    "8dEUmyPMdDdK91vboYih": "Sawyer",
+    "fnYMz3F5gMEDGMWcH1ex": "Finley",
+    "22N9cF8z0o7y23njdyaY": "Florence",
+    "FrS6cKLB1wg4WYgPa9GW": "Wyatt",
 }
 
 PARAMS_CONFIG = {
@@ -74,7 +70,7 @@ PARAMS_CONFIG = {
         "voice_id": {
             "type": "string",
             "description": f"The ID of the voice to use for text-to-speech, Some available voice ids are {DEFAULT_VOICES}",
-            "default": "pNInz6obpgDQGcFmaJg",
+            "default": "8dEUmyPMdDdK91vboYih",
         },
         "output_format": {
             "type": "string",
@@ -169,7 +165,7 @@ class ElevenLabsTool:
     def text_to_speech(self, text: str, save_at: str, config: dict):
         try:
             response = self.client.text_to_speech.convert(
-                voice_id=config.get("voice_id", "pNInz6obpgDQGcFmaJgB"),
+                voice_id=config.get("voice_id", "8dEUmyPMdDdK91vboYih"),
                 output_format=config.get("output_format", "mp3_44100_128"),
                 text=text,
                 model_id=config.get("model_id", "eleven_multilingual_v2"),
