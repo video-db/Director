@@ -99,6 +99,7 @@ A free VideoDB account comes with $10 of credits, no credit card. Full guide: [v
 ## ⭐️ Key Features
 ### 🤖 20+ pre-built video agents that you can customize to 
 * Summarize videos in seconds.
+* Understand videos multimodally (visual + audio) with TwelveLabs Pegasus.
 * Generate full movies with voiceovers from a script.
 * Search and index your media library.
 * Organize and clip your content effortlessly.
