@@ -1,7 +1,7 @@
 import json
 from enum import Enum
 
-from pydantic import Field, field_validator, FieldValidationInfo
+from pydantic import FieldValidationInfo, field_validator, model_validator
 from pydantic_settings import SettingsConfigDict
 
 
@@ -10,6 +10,13 @@ from director.constants import (
     LLMType,
     EnvPrefix,
 )
+
+
+OPENAI_API_BASE = "https://api.openai.com/v1"
+
+
+def _uses_openai_api(api_base: str) -> bool:
+    return api_base.rstrip("/") == OPENAI_API_BASE
 
 
 class OpenAIChatModel(str, Enum):
@@ -21,6 +28,7 @@ class OpenAIChatModel(str, Enum):
     GPT4o = "gpt-4o-2024-11-20"
     GPT4o_MINI = "gpt-4o-mini"
     o3_MINI = "o3-mini"
+    GPT6_LUNA = "gpt-6-luna"
 
 
 class OpenaiConfig(BaseLLMConfig):
@@ -33,10 +41,17 @@ class OpenaiConfig(BaseLLMConfig):
 
     llm_type: str = LLMType.OPENAI
     api_key: str = ""
-    api_base: str = "https://api.openai.com/v1"
-    chat_model: str = Field(default=OpenAIChatModel.GPT4o)
+    api_base: str = OPENAI_API_BASE
+    chat_model: str = OpenAIChatModel.GPT6_LUNA.value
     max_tokens: int = 4096
-    
+
+    @model_validator(mode="after")
+    def keep_compatible_endpoint_default(self):
+        if "chat_model" not in self.model_fields_set and not _uses_openai_api(
+            self.api_base
+        ):
+            self.chat_model = OpenAIChatModel.GPT4o.value
+        return self
 
     @field_validator("api_key")
     @classmethod
@@ -97,7 +112,7 @@ class OpenAI(BaseLLM):
                 formatted_messages.append(message)
         return formatted_messages
 
-    def _format_tools(self, tools: list):
+    def _format_tools(self, tools: list, *, legacy_format: bool = True):
         """Format the tools to the format that OpenAI expects.
 
         **Example**::
@@ -133,7 +148,7 @@ class OpenAI(BaseLLM):
                         "description": tool["description"],
                         "parameters": tool["parameters"],
                     },
-                    "strict": True,
+                    **({"strict": True} if legacy_format else {}),
                 }
             )
         return formatted_tools
@@ -149,13 +164,25 @@ class OpenAI(BaseLLM):
             "model": self.chat_model,
             "messages": self._format_messages(messages),
             "temperature": self.temperature,
-            "max_tokens": self.max_tokens,
             "top_p": self.top_p,
-            "stop": stop,
             "timeout": self.timeout,
         }
+        native_luna = (
+            _uses_openai_api(self.api_base)
+            and self.chat_model == OpenAIChatModel.GPT6_LUNA
+        )
+        if native_luna:
+            params["max_completion_tokens"] = self.max_tokens
+            # The pinned SDK does not yet expose reasoning_effort as a named argument.
+            # Luna needs "none" to make function calls on Chat Completions.
+            params["extra_body"] = {"reasoning_effort": "none"}
+            if stop is not None:
+                params["stop"] = stop
+        else:
+            params["max_tokens"] = self.max_tokens
+            params["stop"] = stop
         if tools:
-            params["tools"] = self._format_tools(tools)
+            params["tools"] = self._format_tools(tools, legacy_format=not native_luna)
             params["tool_choice"] = "auto"
 
         if response_format:
