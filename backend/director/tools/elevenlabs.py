@@ -11,7 +11,7 @@ DEFAULT_VOICES = """
 3. WQP7cQUF5aAS6Axh5yaa - Elara: Upbeat, American, young female.
 4. jSuBIjxMKhqIfb0wCK1F - Baxter: Natural, Australian, male.
 5. 6WwXjDDEMyNmFG95zycZ - Eldrin: Warm, British, middle-aged male.
-6. fs2OqxduwXgp9foh2xjK - Callum: Intense, Transatlantic, male.
+6. 5OSluWlAJntR1KG2pWaB - Callum: Gravelly, American, male.
 7. dvbL7qkNGZY1IqPGZAjM - Elowen: Confident, American, non-binary.
 8. ktkP7Nsj67dw2zcplQYt - Lawrence: Articulate, American, young male.
 9. BFd5oBc2DDna33pSi4Gf - Alicia: Confident, British, middle-aged female.
@@ -32,7 +32,7 @@ VOICE_ID_MAP = {
     "WQP7cQUF5aAS6Axh5yaa": "Elara",
     "jSuBIjxMKhqIfb0wCK1F": "Baxter",
     "6WwXjDDEMyNmFG95zycZ": "Eldrin",
-    "fs2OqxduwXgp9foh2xjK": "Callum",
+    "5OSluWlAJntR1KG2pWaB": "Callum",
     "dvbL7qkNGZY1IqPGZAjM": "Elowen",
     "ktkP7Nsj67dw2zcplQYt": "Lawrence",
     "BFd5oBc2DDna33pSi4Gf": "Alicia",
