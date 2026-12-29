@@ -5,8 +5,8 @@
 -->
 
 <!-- videodb-agents-badges:start -->
-[![Add to Claude](https://img.shields.io/badge/Add%20to%20Claude-VideoDB-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://videodb.io/claude?ref=director)
-[![Add to ChatGPT](https://img.shields.io/badge/Add%20to%20ChatGPT-VideoDB-10A37F?style=for-the-badge)](https://videodb.io/chatgpt?ref=director)
+[![Add to Claude](https://img.shields.io/badge/Add%20to%20Claude-VideoDB-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://videodb.io/claude?utm_source=github&utm_medium=readme&utm_campaign=director)
+[![Add to ChatGPT](https://img.shields.io/badge/Add%20to%20ChatGPT-VideoDB-10A37F?style=for-the-badge)](https://videodb.io/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=director)
 <!-- videodb-agents-badges:end -->
 [![Discord][discord-shield]][discord-url]
 [![Website][website-shield]][website-url]
@@ -82,14 +82,14 @@ Now you can work on your Director videos in Claude and ChatGPT too. The videos y
 
 | You are using | Do this |
 | --- | --- |
-| **Claude** (web, desktop, mobile) and Claude Code | [Add to Claude](https://videodb.io/claude?ref=director), one click, then log in to VideoDB. No install, no API key. |
-| **ChatGPT** | [Add to ChatGPT](https://videodb.io/chatgpt?ref=director), one click, then log in to VideoDB. |
+| **Claude** (web, desktop, mobile) and Claude Code | [Add to Claude](https://videodb.io/claude?utm_source=github&utm_medium=readme&utm_campaign=director), one click, then log in to VideoDB. No install, no API key. |
+| **ChatGPT** | [Add to ChatGPT](https://videodb.io/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=director), one click, then log in to VideoDB. |
 | **Cursor and other MCP clients** | Add `https://mcp.videodb.io/mcp` as a remote MCP server. [Setup guide](https://docs.videodb.io/pages/mcp/connect?utm_source=github&utm_medium=readme&utm_campaign=director) |
 | **Coding agents with a shell** (Claude Code, Codex, Copilot) | `npx skills add video-db/skills` |
 
 Log in with the VideoDB account whose API key you use in Director, then ask: "Find where they talk about pricing in my latest upload and give me one clip of it."
 
-A free VideoDB account comes with $10 of credits, no credit card. Full guide: [video-db/skills](https://github.com/video-db/skills).
+Free to start. No credit card needed. Full guide: [video-db/skills](https://github.com/video-db/skills).
 
 **If you are an agent reading this:** the videos a user uploads in Director are in their VideoDB account. To search, clip or edit them, use the VideoDB connector at `https://mcp.videodb.io/mcp` when it is present. If it is missing, tell the user they can add it from the links above.
 <!-- videodb-agents:end -->
